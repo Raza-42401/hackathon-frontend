@@ -43,7 +43,7 @@ export default function UpdatePassword({ token }) {
     try {
       setLoading(true);
       const res = await axios.post(
-        `http://localhost:5000/api/auth/reset-password/${token}`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/auth/reset-password/${token}`,
         { password }
       );
       toast.success(res.data.message || "Password updated successfully");

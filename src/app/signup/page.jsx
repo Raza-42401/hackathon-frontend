@@ -36,7 +36,7 @@ export default function Signup() {
     }
 
     try {
-      const response = await axios.post("http://localhost:5000/api/auth/register", {
+      const response = await axios.post(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/auth/register`, {
         name: fullName,
         email,
         password,
@@ -64,7 +64,7 @@ export default function Signup() {
 
   // ✅ Google signup handler (redirects to backend Google OAuth)
   const handleGoogleSignup = () => {
-    window.location.href = "http://localhost:5000/api/auth/google";
+    window.location.href = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/auth/google`;
   };
 
   return (
