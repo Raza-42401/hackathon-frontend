@@ -1,0 +1,165 @@
+{
+  "about": {
+    "name": "Ali Raza",
+    "role": "Freelance Web Developer",
+    "location": "Karachi, Pakistan",
+    "experience": "1 year",
+    "specialization": "MERN-stack, Next.js, TypeScript, Tailwind CSS, Supabase, Appwrite, AI integrations"
+  },
+  "headline": {
+    "title": "Hi, I'm Ali Raza 👋",
+    "intro": "I'm a MERN-stack web developer delivering responsive, SEO-optimized, and high-performance websites. My expertise includes API integration, scalable architecture, and clean UI/UX for seamless functionality across all devices.",
+    "availability": "Available for new projects",
+    "location": "Karachi, Pakistan"
+  },
+  "aboutMe": {
+    "description": "I'm Ali Raza – a passionate MERN-stack web developer and UI/UX enthusiast with 1 year of real-world project experience. Completed a 1-year professional web development course at SMIT and currently studying at GIAIC.",
+    "journey": "Started with HTML, CSS, Bootstrap, worked on Nurpur website, gym supplement store, gaming platform. Expanded to Next.js, TypeScript, Tailwind CSS, Supabase, API integrations.",
+    "skillsSummary": [
+      "Bridging design & development",
+      "Client collaboration & project delivery",
+      "Always learning new tech stacks",
+      "Available for freelance & collaborative projects"
+    ]
+  },
+  "skills": [
+    "HTML",
+    "CSS",
+    "Bootstrap",
+    "Tailwindcss",
+    "JavaScript",
+    "TypeScript",
+    "React.js",
+    "Next.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Supabase",
+    "Git"
+  ],
+  "experience": [
+    {
+      "title": "MERN Stack Developer (Freelance Project)",
+      "company": "SpreadFitStore",
+      "description": "Developed and delivered a full-featured e-commerce platform for gym supplements in Pakistan. Implemented features like voice-powered search, interactive wishlist, flexible pricing system, real-time management.",
+      "duration": "Jun 2025 - Aug 2025"
+    },
+    {
+      "title": "Hackathon Participant",
+      "company": "GIAIC",
+      "description": "Converted Figma design to responsive UI using Next.js and Tailwind CSS in 24 hours. Strengthened frontend skills, time management, and UI/UX implementation.",
+      "duration": "Dec 2024"
+    },
+    {
+      "title": "Team Lead",
+      "company": "SMIT",
+      "description": "Guided peers in HTML, CSS, Bootstrap projects. Built responsive UIs, completed hackathon challenges, deployed projects on Netlify & GitHub. Improved leadership and rapid UI development skills.",
+      "duration": "Aug 2024 - Sep 2024"
+    }
+  ],
+   "projects": [
+    {
+      "name": "JohnWickEditor",
+      "description": "Modern portfolio website for video editors with Next.js, TypeScript, Tailwind CSS, responsive design, light/dark theme.",
+      "technologies": ["Next.js", "Tailwind CSS", "TypeScript"],
+      "link": "https://johnwickeditor.vercel.app"
+    },
+    {
+      "name": "SpreadFitStore",
+      "description": "Full-featured e-commerce site for gym supplements using Next.js, TypeScript, Supabase, Tailwind CSS, Toastify.",
+      "technologies": ["Next.js", "Tailwind CSS", "Supabase", "TypeScript", "Toastify"],
+      "link": "https://www.spreadfitstore.com"
+    },
+    {
+      "name": "SnapCodeShare",
+      "description": "Code/text sharing platform built with React, Tailwind CSS, Supabase. Optimized for real-time sharing across devices.",
+      "technologies": ["React", "Tailwind CSS", "Supabase", "JavaScript"],
+      "link": "https://snapcodeshare.vercel.app"
+    },
+    {
+      "name": "ChatGem",
+      "description": "AI chatbot platform using React, Tailwind CSS, Gemini API for responsive, intelligent conversations.",
+      "technologies": ["React", "Tailwind CSS", "JavaScript", "API"],
+      "link": "https://chat-bot-ai-2025.vercel.app/"
+    },
+    {
+      "name": "Weather App",
+      "description": "Real-time weather app using React and Tailwind CSS with WeatherAPI.com.",
+      "technologies": ["React", "Tailwind CSS", "JavaScript", "WeatherAPI.com"],
+      "link": "https://react-weather-app-five-ebon.vercel.app/"
+    },
+    {
+      "name": "SMIT Portal",
+      "description": "Student portal built with HTML, CSS, Tailwind CSS, JavaScript, Supabase for assignments, books, and admin management.",
+      "technologies": ["HTML", "CSS", "Tailwind CSS", "JavaScript", "Supabase"],
+      "link": "https://smit-portal-2025.netlify.app/index.html"
+    },
+    {
+      "name": "MoviesHub",
+      "description": "Movie platform with Next.js, Tailwind CSS, third-party APIs. Fully responsive with search and detailed movie info.",
+      "technologies": ["Next.js", "Tailwind CSS", "TypeScript"],
+      "link": "https://movieshub2025.netlify.app/"
+    },
+    {
+      "name": "Vision AI",
+      "description": "AI-powered image generation tool using Next.js, Tailwind CSS, and powerful APIs. Responsive and intuitive UI.",
+      "technologies": ["Next.js", "Tailwind CSS", "TypeScript"],
+      "link": "https://visionai-2025.netlify.app/"
+    }
+  ],
+ 
+  "services": [
+    {
+      "category": "Web Development",
+      "items": [
+        "Bug Fixing & Optimization",
+        "Portfolio Websites",
+        "E-commerce Stores",
+        "Business Portals",
+        "Custom Websites",
+        "SEO & Marketing",
+        "Maintenance & Support"
+      ]
+    },
+    {
+      "category": "Consultation",
+      "items": [
+        "Free 30-minute consultation for project discussion, requirements review, and solution planning"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Krisztian Gyuris",
+      "role": "Founder - inboxgenie.io",
+      "quote": "Job well done! I am really impressed with Ali's work. He is excellent at frontend development and truly skilled in creating responsive and user-friendly interfaces. Highly recommend."
+    },
+    {
+      "name": "Eugen Esanu",
+      "role": "Founder - shosho.design",
+      "quote": "Great guy, highly recommended for any complex frontend development project! Ali’s skills are top-notch and he consistently delivers high-quality results."
+    },
+    {
+      "name": "Noah Kensington",
+      "role": "Freelancer",
+      "quote": "Ali Raza was easy and enjoyable to work with, and genuinely cares about making the project a success. Delivered high-quality results without any issues."
+    },
+    {
+      "name": "Anus Sohail",
+      "role": "Fitness Trainer - spreadfitstore.com",
+      "quote": "Ali Raza is a highly skilled and professional website developer. Delivered modern, responsive design on time with great attention to detail."
+    }
+  ],
+  "contact": {
+    "email": "aliraza.developerhub@gmail.com",
+    "phone": "+92 334 2129678",
+    "whatsapp": "+923342129678",
+    "social": {
+      "linkedin": "https://www.linkedin.com/in/alirazadev25/",
+      "github": "https://github.com/alirazadev25"
+    }
+  },
+  "footer": {
+    "text": "2025 | Designed and coded with ❤️ by Ali Raza"
+  }
+}
