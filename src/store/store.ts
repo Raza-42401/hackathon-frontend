@@ -86,7 +86,7 @@ const customStorage: PersistStorage<StoreState> = {
 // Axios Config (Global)
 // ==========================
 axios.defaults.withCredentials = true;
-axios.defaults.baseURL = `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/`; // change for production if needed
+axios.defaults.baseURL = `${process.env.NEXT_PUBLIC_API_BASE_URL}`; // change for production if needed
 
 // ==========================
 // Zustand Store
@@ -205,9 +205,9 @@ export const useStore = create<StoreState>()(
       },
 
       logoutUser: async () => {
-        await axios.get("/auth/logout", {}, { withCredentials: true });
-        set({ userInfo: null, role: null });
-      },
+  await axios.post("/auth/logout", { withCredentials: true }); // ✅ correct
+  set({ userInfo: null, role: null });
+},
 
       forgotPassword: async (email) => {
         const res = await axios.post("/auth/forgot-password", { email });
