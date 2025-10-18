@@ -9,6 +9,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/navigation";
 import { useStore } from "../../store/store";
 import Link from "next/link";
+import Cookies from "js-cookie";
 
 export default function Login() {
   const router = useRouter();
@@ -20,24 +21,66 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   // ✅ Login Function
-  const handleLogin = async (e) => {
+  // const handleLogin = async (e) => {
+  //   e.preventDefault();
+  //   try {
+  //     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json" },
+  //       credentials: "include", // ✅ allows cookies from backend
+  //       body: JSON.stringify({ email, password }),
+  //     });
+
+  //     const data = await res.json();
+  //     if (!res.ok) throw new Error(data.message || "Login failed");
+
+  //     toast.success("Login successful!");
+
+  //     // ✅ Save user info in Zustand
+  //     setUserInfo(data.user);
+  //     setRole(data.user.role);
+
+  //     // ✅ Redirect based on role
+  //     setTimeout(() => {
+  //       if (data.user.role === "admin") {
+  //         router.push("/admin");
+  //       } else {
+  //         router.push("/shop");
+  //       }
+  //     }, 1000);
+  //   } catch (err) {
+  //     toast.error(err.message || "Something went wrong");
+  //   }
+  // };
+
+const handleLogin = async (e) => {
     e.preventDefault();
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include", // ✅ allows cookies from backend
+        credentials: "include",
         body: JSON.stringify({ email, password }),
       });
 
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Login failed");
 
+      console.log("Login Response:", data); // Debug
+
       toast.success("Login successful!");
 
       // ✅ Save user info in Zustand
-      setUserInfo(data.user);
+      setUserInfo({ ...data.user, token: data.token });
       setRole(data.user.role);
+
+      // ✅ CRITICAL: Set token in frontend cookie
+      Cookies.set("token", data.token, {
+        expires: 7,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        path: "/",
+      });
 
       // ✅ Redirect based on role
       setTimeout(() => {

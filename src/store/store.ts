@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, PersistStorage } from "zustand/middleware";
 import axios from "axios";
+import Cookies from 'js-cookie';  // Add this
 
 // ==========================
 // Interfaces / Types
@@ -187,26 +188,58 @@ export const useStore = create<StoreState>()(
         return res.data;
       },
 
-      loginUser: async (email, password) => {
-        const res = await axios.post(
-          "/auth/login",
-          { email, password },
-          { withCredentials: true }
-        );
+      // loginUser: async (email, password) => {
+      //   const res = await axios.post(
+      //     "/auth/login",
+      //     { email, password },
+      //     { withCredentials: true }
+      //   );
 
-        const user = res.data.user;
-        const token = res.data.token;
-        set({
-          userInfo: { ...user, token },
-          role: user.role,
-        });
+      //   const user = res.data.user;
+      //   const token = res.data.token;
+      //   set({
+      //     userInfo: { ...user, token },
+      //     role: user.role,
+      //   });
 
-        return res.data;
-      },
+      //   return res.data;
+      // },
 
-      logoutUser: async () => {
-  await axios.post("/auth/logout", { withCredentials: true }); // ✅ correct
+
+loginUser: async (email, password) => {
+  const res = await axios.post(
+    "/auth/login",
+    { email, password },
+    { withCredentials: true }
+  );
+
+  const user = res.data.user;
+  const token = res.data.token;
+  set({
+    userInfo: { ...user, token },
+    role: user.role,
+  });
+
+  // ✅ Set cookie for frontend domain (non-httpOnly, kyuki client-side set)
+  Cookies.set('token', token, {
+    expires: 7,  // 7 days
+    secure: process.env.NODE_ENV === 'production',  // HTTPS in prod
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',  // Cross-origin safe
+    path: '/',  // Default
+  });
+
+  return res.data;
+},
+
+//       logoutUser: async () => {
+//   await axios.post("/auth/logout", { withCredentials: true }); // ✅ correct
+//   set({ userInfo: null, role: null });
+// },
+
+logoutUser: async () => {
+  await axios.post("/auth/logout", { withCredentials: true });
   set({ userInfo: null, role: null });
+  Cookies.remove('token');  // Remove frontend cookie
 },
 
       forgotPassword: async (email) => {
@@ -229,6 +262,27 @@ export const useStore = create<StoreState>()(
         );
         return res.data;
       },
+      handleGoogleCallback: async (token) => {
+  const res = await axios.get("/auth/google/callback", {
+    headers: { Authorization: `Bearer ${token}` },
+    withCredentials: true,
+  });
+
+  const user = res.data.user;
+  set({
+    userInfo: { ...user, token },
+    role: user.role,
+  });
+
+  Cookies.set("token", token, {
+    expires: 7,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+    path: "/",
+  });
+
+  return res.data;
+},
     }),
     {
       name: "ecommerce-store",
