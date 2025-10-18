@@ -54,46 +54,47 @@ export default function Login() {
   // };
 
 const handleLogin = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-      });
+  e.preventDefault();
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({ email, password }),
+    });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Login failed");
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Login failed");
 
-      console.log("Login Response:", data); // Debug
+    console.log("Login Response:", data); // Debug
 
-      toast.success("Login successful!");
+    toast.success("Login successful!");
 
-      // ✅ Save user info in Zustand
-      setUserInfo({ ...data.user, token: data.token });
-      setRole(data.user.role);
+    // ✅ Save user info in Zustand
+    setUserInfo({ ...data.user, token: data.token });
+    setRole(data.user.role);
 
-      // ✅ CRITICAL: Set token in frontend cookie
-      Cookies.set("token", data.token, {
-        expires: 7,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-        path: "/",
-      });
+    // ✅ Save token in cookie
+    Cookies.set("token", data.token, {
+      expires: 7,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+      path: "/",
+    });
 
-      // ✅ Redirect based on role
-      setTimeout(() => {
-        if (data.user.role === "admin") {
-          router.push("/admin");
-        } else {
-          router.push("/shop");
-        }
-      }, 1000);
-    } catch (err) {
-      toast.error(err.message || "Something went wrong");
-    }
-  };
+    // ✅ Redirect logic: sirf "user" role wale /admin par jayenge
+    setTimeout(() => {
+      if (data.user.role === "user") {
+        router.push("/admin");
+      } else {
+        // Agar admin ya koi aur role mila to kahin aur bhej do
+        router.push("/login"); // ya tu chahe to "/" bhi kar sakta hai
+      }
+    }, 1000);
+  } catch (err) {
+    toast.error(err.message || "Something went wrong");
+  }
+};
 
   // ✅ Google Login
   const handleGoogleLogin = () => {

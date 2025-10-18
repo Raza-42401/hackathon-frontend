@@ -16,27 +16,27 @@ export default function NavTop() {
 
   // DESKTOP LONG SLOGANS
   const desktopSlogans = [
-    "🏋️ Welcome to Spread Fit Store | 🔥 Fuel Your Fitness Daily",
-    "✨ Welcome to Pakistan’s #1 Fitness Store",
-    "🚞 Premium Gym Gear & Supplements in One Place",
-    "🌙 Day or Night, We’re Here for Your Fitness",
-    "🧬 Authenticity. Power. Performance. Spread Fit Store.",
-  ];
+  "💚 Welcome to HealthMate | Sehat ka Smart Dost",
+  "🩺 Upload Reports, Let AI Explain — Simple & Smart",
+  "📁 All Your Medical Reports in One Safe Place",
+  "🤖 AI-Powered Health Insights in English + Roman Urdu",
+  "🧬 Track Vitals, Understand Reports, Stay Healthy",
+];
 
   // MOBILE SHORT SLOGANS
   const mobileSlogans = [
-    "🏋️ Welcome to Spread Fit Store",
-    "🔥 Fuel Your Fitness Daily",
-    "💪 Train Smart, Get Stronger",
-    "🏋️ Best Gear. Best Results.",
-    "✅ Only 100% Authentic",
-    "🥤 Protein & Supplements",
-    "🛒 Gym Accessories Here",
-    "🎯 Trusted by Athletes",
-    "🚚 Fast & Safe Delivery",
-    "🌙 Shop Anytime, Anywhere",
-    "📦 Premium Gym Essentials",
-  ];
+  "💚 HealthMate – Sehat ka Smart Dost",
+  "📄 Upload & Understand Reports",
+  "🤖 AI Health Assistant",
+  "🩺 Smart Health Summaries",
+  "💬 English + Roman Urdu Support",
+  "📊 Track BP, Sugar & Weight",
+  "🔐 Secure & Private Health Vault",
+  "🧠 Gemini AI at Your Service",
+  "🏥 Easy Health Insights",
+  "✨ Simplify Your Health Journey",
+];
+
 
   const containerRef = useRef(null);
   const mobileRef = useRef(null);

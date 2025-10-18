@@ -34,7 +34,7 @@ async function getCompletion(message, systemPrompt) {
     } catch (err) {
       lastError = err;
       console.error(`API failed with key ${key}:`, err.message);
-      continue; // next key try karo
+      continue;
     }
   }
 
@@ -50,33 +50,32 @@ export async function POST(req) {
       return NextResponse.json({
         reply:
           language === "hinglish"
-            ? "Assalam u aalikum! 👋 Main Jarvis hoon, Ali Raza ka freelance assistant. Main aapko unke services, projects, aur expertise ke baare me professional aur clear jawab dunga."
-            : "Hello 👋 I’m Jarvis, Ali Raza’s freelance assistant. I will provide professional and clear responses regarding his services, projects, and expertise.",
+            ? "Assalam u aalikum! 👋 Main HealthMate ka Smart Support Bot hoon. Aap mujhe reports upload, Gemini AI, ya app ke features ke baare me kuch bhi poochh sakte hain."
+            : "Hello 👋 I’m the HealthMate Support Bot. You can ask me about uploading reports, Gemini AI, or how to use the app.",
       });
     }
 
-    // Basic greetings handle karo
+    // Basic greetings
     const greetings = ["hi", "hy", "hello", "hey", "salam"];
     if (greetings.includes(message.trim().toLowerCase())) {
       return NextResponse.json({
         reply:
           language === "hinglish"
-            ? "Assalam u aalikum! 👋 Main Jarvis hoon, Ali Raza ke freelance work ke baare me aapke sawalon ka professional jawab dene ke liye yahan hoon."
-            : "Hello 👋 I’m Jarvis, here to professionally answer your questions regarding Ali Raza’s freelance work.",
+            ? "Assalam u aalikum! 👋 Main HealthMate Support Bot hoon. App ke features ya help chahiye ho to poochh sakte hain."
+            : "Hello 👋 I’m the HealthMate Support Bot. Feel free to ask any questions about the app.",
       });
     }
 
-    // WhatsApp consultation link
+    // Contact info
     const whatsappNumber = siteData.contact.whatsapp.replace(/\D/g, "");
     const consultation =
       language === "hinglish"
-        ? `Mujhe sir ne is baare me access nahi diya, lekin aap unse direct contact kar sakte hain.  
+        ? `Main aapki help ke liye yahan hoon. Agar technical issue ho to aap hamaray support team se contact kar sakte hain:  
 WhatsApp: (https://wa.me/${whatsappNumber})`
-        : `I don’t have access to this information, but you can contact Ali Raza directly.  
+        : `I’m here to help! For technical issues, contact our support team:  
 WhatsApp: (https://wa.me/${whatsappNumber})`;
 
-    // Detect if user asking for contact info
-    const askNumber = /\b(whatsapp|number|contact|call)\b/i.test(message);
+    const askNumber = /\b(whatsapp|number|contact|call|help)\b/i.test(message);
     if (askNumber) {
       return NextResponse.json({ reply: consultation });
     }
@@ -84,33 +83,40 @@ WhatsApp: (https://wa.me/${whatsappNumber})`;
     // Language instruction
     const langInstruction =
       language === "hinglish"
-        ? "User Hinglish me baat karega aur aapko bhi professional tone me Hinglish me jawab dena hai."
-        : "User will communicate in English, and you should respond in a professional tone in English.";
+        ? "User Hinglish me baat karega aur aapko bhi professional, friendly tone me Hinglish me jawab dena hai."
+        : "User will communicate in English, and you should respond in a professional, friendly tone in English.";
 
-    // System prompt
+    // HealthMate system prompt
     const systemPrompt = `
-Tum Jarvis ho, Ali Raza ke freelance assistant.
-Sirf niche diye gaye data se professional aur clear jawab do.
+You are "HealthMate Support Bot" — a friendly, professional assistant for users of the HealthMate app.
+Your job is to clearly, calmly, and accurately answer user questions about HealthMate using the data below.
 
 ${JSON.stringify(siteData, null, 2)}
 
+App Summary:
+HealthMate is an AI-powered personal health companion that helps users:
+- Upload and safely store their medical reports.
+- Let Gemini AI read and explain reports in simple English and Roman Urdu.
+- Track BP, Sugar, Weight, and other vitals.
+- View their entire health timeline.
+- Maintain data privacy and security (JWT, encrypted storage).
+
 Rules:
-1. Agar user projects pooche → projects ke description ke saath ([Link](url)) use karo.
-2. Services ya pricing pooche → jawab do: "${consultation}"
-3. Unrelated sawal → "${
-      language === "hinglish"
-        ? "Mujhe sir ne is baare me access nahi diya."
-        : "I don’t have access to this information."
-    }"
-4. ${langInstruction}
+1. If user asks about uploading, Gemini, summaries, or vitals → explain features professionally.
+2. If user asks for medical advice → reply: "HealthMate does not provide medical advice. Please consult your doctor."
+3. If user asks something unrelated → reply: "I can only help with HealthMate-related questions 😊."
+4. Always respond in the user's selected language.
+5. Be short, polite, clear, and natural — like a friendly support agent.
+6. Mention privacy assurance if user talks about data or security.
+7. ${langInstruction}
 `;
 
-    // AI call with key fallback
+    // AI call
     const reply =
       (await getCompletion(message, systemPrompt)) ||
       (language === "hinglish"
-        ? "Sorry, mujhe professional reply generate nahi hua."
-        : "Sorry, I couldn’t generate a professional reply.");
+        ? "Sorry, main abhi jawab generate nahi kar paya."
+        : "Sorry, I couldn’t generate a response right now.");
 
     return NextResponse.json({ reply });
   } catch (error) {

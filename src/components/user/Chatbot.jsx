@@ -11,7 +11,6 @@ function Chatbot() {
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const [language, setLanguage] = useState(null);
-
   const userInputRef = useRef(null);
   const chatMessagesRef = useRef(null);
 
@@ -29,7 +28,7 @@ function Chatbot() {
       });
       const data = await res.json();
       addMessage(data.reply || "No reply from bot.", false);
-    } catch (err) {
+    } catch {
       addMessage("Error: Something went wrong.", false);
     } finally {
       setIsTyping(false);
@@ -80,10 +79,8 @@ function Chatbot() {
 
   return (
     <>
-      {/* Chat Modal */}
       {open && (
         <div className="fixed bottom-14 sm:bottom-6 right-4 w-[93%] sm:w-96 max-h-[80vh] sm:max-h-[75vh] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 flex flex-col z-50 bg-white dark:bg-gray-900">
-          {/* Header */}
           <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700 bg-blue-50 dark:bg-gray-800 rounded-t-xl">
             <div className="flex items-center gap-3">
               <Image
@@ -91,11 +88,15 @@ function Chatbot() {
                 width={40}
                 height={40}
                 className="rounded-full border-2 border-black dark:border-black"
-                alt="AI Assistant"
+                alt="HealthMate Bot"
               />
               <div>
-                <h2 className="font-semibold text-gray-800 dark:text-gray-100">AI Assistant (Jarvis)</h2>
-                <p className="text-xs text-gray-500 dark:text-gray-300">Online</p>
+                <h2 className="font-semibold text-gray-800 dark:text-gray-100">
+                  HealthMate Support Bot
+                </h2>
+                <p className="text-xs text-gray-500 dark:text-gray-300">
+                  Online
+                </p>
               </div>
             </div>
             <button
@@ -106,14 +107,15 @@ function Chatbot() {
             </button>
           </div>
 
-          {/* Messages Area */}
           <div
             ref={chatMessagesRef}
             className="flex-1 p-4 overflow-y-auto hide-scrollbar space-y-4 bg-gradient-to-b from-white to-blue-50 dark:from-gray-800 dark:to-gray-900"
           >
             {!language && (
               <div className="flex flex-col gap-2">
-                <p className="text-sm text-gray-600 dark:text-gray-300">Choose how you want to talk:</p>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  Choose how you want to talk:
+                </p>
                 <button
                   onClick={() => setLanguage("english")}
                   className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600"
@@ -129,11 +131,12 @@ function Chatbot() {
               </div>
             )}
 
-            {/* Messages */}
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`flex items-start gap-2 ${msg.isUser ? "justify-end" : "justify-start"}`}
+                className={`flex items-start gap-2 ${
+                  msg.isUser ? "justify-end" : "justify-start"
+                }`}
               >
                 {!msg.isUser && (
                   <Image
@@ -151,35 +154,7 @@ function Chatbot() {
                       : "bg-gray-100 text-gray-800 rounded-tl-none dark:bg-gray-700 dark:text-gray-200"
                   }`}
                 >
-                  {!msg.isUser ? (
-                    <div className="space-y-1">
-                      {msg.text.split("\n").map((line, i) => {
-                        const urlRegex = /(https?:\/\/[^\s]+)/g;
-                        const parts = line.split(urlRegex);
-                        return (
-                          <p key={i} className="break-words">
-                            {parts.map((part, j) =>
-                              urlRegex.test(part) ? (
-                                <a
-                                  key={j}
-                                  href={part}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
-                                >
-                                  {part}
-                                </a>
-                              ) : (
-                                part
-                              )
-                            )}
-                          </p>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <span>{msg.text}</span>
-                  )}
+                  {msg.text}
                 </div>
                 {msg.isUser && (
                   <Image
@@ -209,9 +184,11 @@ function Chatbot() {
             )}
           </div>
 
-          {/* Input */}
           {language && (
             <div className="p-3 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 rounded-b-xl">
+              <p className="text-[11px] text-gray-500 text-center mb-1 dark:text-gray-400">
+                ⚠️ HealthMate does not provide medical advice. Always consult your doctor.
+              </p>
               <div className="flex gap-2 items-center">
                 <input
                   ref={userInputRef}
@@ -232,7 +209,6 @@ function Chatbot() {
         </div>
       )}
 
-      {/* Floating Button */}
       {!open && (
         <button
           onClick={() => setOpen(true)}
@@ -243,7 +219,7 @@ function Chatbot() {
             width={50}
             height={50}
             className="rounded-full"
-            alt="Bot"
+            alt="HealthMate Bot"
           />
         </button>
       )}

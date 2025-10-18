@@ -1,14 +1,14 @@
 import { protectAdminRoute } from "../../../lib/auth";
-import OrdersTable from "../../../components/admin/AdminOrdersTable";
+import TimelineView from "../../../components/admin/AdminTimelineView";
 
 export default async function Page() {
   protectAdminRoute();
 
   return (
-    <div className="flex h-full mx-auto">
-      <div className="flex flex-col bg-gray-50 w-96 sm:w-full">
+    <div className="flex h-full container mx-auto">
+      <div className="flex-1 flex flex-col bg-gray-50">
         <main className="p-6">
-          <OrdersTable />
+          <TimelineView />
         </main>
       </div>
     </div>

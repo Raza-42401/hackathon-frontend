@@ -8,7 +8,7 @@ import ScrollToTopButton from "../components/user/ScrollToTopButton";
 import MobileBottomNav from "../components/user/MobileBottomNav";
 import Footer from "../components/user/Footer";
 import WhatsAppButton from "../components/user/WhatsAppButton";
-import AdminSidebar from "../components/admin/AdminSidebar";
+// import AdminSidebar from "../components/admin/AdminSidebar";
 import Chatbot from "../components/user/Chatbot";
 
 

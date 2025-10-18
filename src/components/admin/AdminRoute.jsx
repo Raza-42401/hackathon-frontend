@@ -12,7 +12,6 @@ export default function AdminRoute({ children }) {
   useEffect(() => {
     // Delay to ensure state is loaded
     const timer = setTimeout(() => {
-      console.log("Checking role:", role, "userInfo:", userInfo); // Debug
       // Case 1: User not logged in
       if (!userInfo) {
         router.replace("/login");
