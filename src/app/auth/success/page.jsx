@@ -62,58 +62,17 @@
 
 "use client";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-dynamic";  // ✅ Yeh already hai, good for dynamic rendering
 
-import { useEffect } from "react";
+import { useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useStore } from "../../../store/store";
-import Cookies from "js-cookie"; // ✅ ADD THIS
+import Cookies from "js-cookie";
 import { toast } from "react-toastify";
 import { FaGoogle } from "react-icons/fa";
 
-function GoogleSuccessContent() {
-  const params = useSearchParams();
-  const router = useRouter();
-  const { setUserInfo, setRole } = useStore();
-
-  useEffect(() => {
-    const name = params.get("name");
-    const email = params.get("email");
-    const image = params.get("image");
-    const token = params.get("token"); // ✅ ADD THIS
-    const role = params.get("role"); // ✅ ADD THIS
-
-    console.log("Google Callback Params:", { name, email, image, token, role }); // Debug
-
-    if (name && email && token) {
-      // ✅ Set user info in Zustand
-      setUserInfo({ name, email, role, image, token });
-      setRole(role);
-
-      // ✅ Set token in frontend cookie (CRITICAL!)
-      Cookies.set("token", token, {
-        expires: 7,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-        path: "/",
-      });
-
-      toast.success("Google login successful!");
-
-      // ✅ Redirect based on role
-      setTimeout(() => {
-        if (role === "admin") {
-          router.push("/admin");
-        } else {
-          router.push("/shop");
-        }
-      }, 1500);
-    } else {
-      toast.error("Authentication failed. Redirecting to login...");
-      router.push("/login");
-    }
-  }, [params, router, setUserInfo, setRole]);
-
+// ✅ LOADING FALLBACK COMPONENT (must for Suspense)
+function LoadingFallback() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-[#1a1a1a] px-4 sm:px-6 lg:px-8">
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 max-w-md w-full border border-gray-300 dark:border-gray-700">
@@ -140,6 +99,55 @@ function GoogleSuccessContent() {
   );
 }
 
+// ✅ MAIN CONTENT COMPONENT (useSearchParams here)
+function GoogleSuccessContent() {
+  const params = useSearchParams();  // ✅ Yeh hook Suspense boundary ke andar hai ab
+  const router = useRouter();
+  const { setUserInfo, setRole } = useStore();
+
+  useEffect(() => {
+    const name = params.get("name");
+    const email = params.get("email");
+    const image = params.get("image");
+    const token = params.get("token");
+    const role = params.get("role");
+
+    console.log("Google Callback Params:", { name, email, image, token, role });
+
+    if (name && email && token) {
+      setUserInfo({ name, email, role, image, token });
+      setRole(role);
+
+      Cookies.set("token", token, {
+        expires: 7,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+        path: "/",
+      });
+
+      toast.success("Google login successful!");
+
+      setTimeout(() => {
+        if (role === "admin") {
+          router.push("/admin");
+        } else {
+          router.push("/shop");
+        }
+      }, 1500);
+    } else {
+      toast.error("Authentication failed. Redirecting to login...");
+      router.push("/login");
+    }
+  }, [params, router, setUserInfo, setRole]);
+
+  return LoadingFallback();  // Temporary loading show karte hue
+}
+
+// ✅ EXPORT WITH SUSPENSE WRAPPER
 export default function GoogleSuccess() {
-  return <GoogleSuccessContent />;
+  return (
+    <Suspense fallback={<LoadingFallback />}>
+      <GoogleSuccessContent />
+    </Suspense>
+  );
 }
